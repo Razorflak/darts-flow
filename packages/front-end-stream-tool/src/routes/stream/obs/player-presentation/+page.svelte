@@ -315,7 +315,7 @@
 
 	.eyebrow {
 		margin-bottom: 0.22cqw;
-		font-size: 1.05cqw;
+		font-size: 1.18cqw;
 		font-weight: 600;
 		color: #ff2438;
 	}
@@ -328,7 +328,7 @@
 
 	h1 {
 		margin: 0;
-		font-size: clamp(2rem, 3.15cqw, 4.1rem);
+		font-size: clamp(2.25rem, 3.55cqw, 4.6rem);
 		line-height: 0.98;
 		font-weight: 800;
 		letter-spacing: -0.045em;
@@ -382,20 +382,20 @@
 	}
 
 	.detail-label {
-		font-size: 0.82cqw;
+		font-size: 0.92cqw;
 		font-weight: 600;
 		color: rgb(255 255 255 / 62%);
 	}
 
 	.detail-value {
 		margin: 0.2cqw 0 0;
-		font-size: 1.32cqw;
+		font-size: 1.49cqw;
 		line-height: 1.12;
 		font-weight: 700;
 	}
 
 	.detail-value-large {
-		font-size: 2.35cqw;
+		font-size: 2.64cqw;
 	}
 
 	.ranking-block {
@@ -404,14 +404,14 @@
 	}
 
 	.ranking {
-		font-size: 2.6cqw;
+		font-size: 2.93cqw;
 		line-height: 1;
 		color: #ff2438;
 	}
 
 	.ranking span {
 		margin-right: 0.2cqw;
-		font-size: 1.2cqw;
+		font-size: 1.35cqw;
 		color: white;
 	}
 
@@ -430,7 +430,7 @@
 	.honours li {
 		position: relative;
 		padding-left: 1cqw;
-		font-size: 0.94cqw;
+		font-size: 1.06cqw;
 		line-height: 1.42;
 		font-weight: 600;
 	}
@@ -440,7 +440,7 @@
 		left: 0;
 		color: #ff2438;
 		content: "◆";
-		font-size: 0.48cqw;
+		font-size: 0.54cqw;
 		transform: translateY(0.2cqw);
 	}
 

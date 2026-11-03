@@ -26,6 +26,12 @@
 			>
 				Contrôler les overlays
 			</a>
+			<a
+				href="/stream/obs/blank"
+				class="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-5 py-3 font-bold shadow-lg transition hover:bg-emerald-500 focus:ring-2 focus:ring-emerald-300 focus:outline-none"
+			>
+				Blank overlay
+			</a>
 		</header>
 
 		<div class="grid items-start gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
