@@ -6,7 +6,7 @@ import type { Client, WsMessage } from "@dartsFlow/shared-ws"
 import { clientListTopic } from "./topics/topic-connected-clients.js"
 import { removeClientFromAllTopics } from "./topics/index.js"
 
-const wsStore = new Map<string, Client>()
+const wsStore = new Map<string, Client & { ws: WebSocket }>()
 
 export const addWsToStore = (ws: WebSocket, ip: string, screen: string) => {
 	const clientId = randomUUID()
@@ -50,8 +50,9 @@ export const updateClientScreen = (clientId: string, screen: string) => {
 	notifyUpdateClientList()
 }
 
-export const getWsStore = () => wsStore
+export const getConnectedClients = (): Client[] =>
+	Array.from(wsStore.values(), ({ id, ip, screen }) => ({ id, ip, screen }))
 
 const notifyUpdateClientList = () => {
-	clientListTopic.update(Array.from(wsStore.values()))
+	clientListTopic.update(getConnectedClients())
 }

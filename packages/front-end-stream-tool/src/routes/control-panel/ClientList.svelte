@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { page } from "$app/state";
+	import { isOverlayDisplayScreen } from "$lib/overlayDisplayRoutes";
 	import { getWebSocket, onWsConnect, wsMessage } from "$stores/wsStores.svelte";
 	import { randomUuid } from "@dartsFlow/crypto";
 	import { SUB_COMMANDS, UPDATE_COMMANDS, type Client } from "@dartsFlow/shared-ws";
@@ -12,11 +13,11 @@
 	let {
 		selectedClient = $bindable<Client | null>(),
 		excludeCurrentScreen = false,
-		excludedPathPrefixes = []
+		displayOnly = false
 	}: {
 		selectedClient?: Client | null;
 		excludeCurrentScreen?: boolean;
-		excludedPathPrefixes?: string[];
+		displayOnly?: boolean;
 	} = $props();
 
 	const getScreenPath = (client: Client) => {
@@ -32,7 +33,7 @@
 
 		return (
 			(excludeCurrentScreen && screenPath === page.url.pathname) ||
-			excludedPathPrefixes.some((prefix) => screenPath.startsWith(prefix))
+			(displayOnly && !isOverlayDisplayScreen(screenPath))
 		);
 	};
 

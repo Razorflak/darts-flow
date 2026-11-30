@@ -34,12 +34,13 @@
 		<p class="text-sm font-semibold tracking-[0.24em] text-emerald-400 uppercase">Darts Flow</p>
 		<h1 class="mt-2 text-3xl font-bold">Contrôle des overlays</h1>
 		<p class="mt-2 text-slate-400">
-			Sélectionnez un écran connecté, puis choisissez la page à afficher en direct.
+			Sélectionnez un écran connecté sur /stream/obs/…, puis choisissez la page à afficher en
+			direct.
 		</p>
 	</header>
 
 	<section class="rounded-2xl border border-slate-800 bg-slate-900 p-2 shadow-xl">
-		<ClientList bind:selectedClient excludeCurrentScreen excludedPathPrefixes={["/match/"]} />
+		<ClientList bind:selectedClient excludeCurrentScreen displayOnly />
 	</section>
 
 	{#if selectedClient}

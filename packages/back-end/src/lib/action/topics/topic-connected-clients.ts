@@ -1,5 +1,5 @@
 import { UPDATE_COMMANDS, type Client } from "@dartsFlow/shared-ws"
-import { getWsStore, sendWsMessageById } from "../index.js"
+import { getConnectedClients, sendWsMessageById } from "../ws-store.js"
 
 type ConnectClientUpdateSuscriber = {
 	clientId: string
@@ -9,12 +9,11 @@ let connectedClientSubscribers: ConnectClientUpdateSuscriber[] = []
 
 export const clientListTopic = {
 	subscribe: (clientId: string) => {
-		const wss = getWsStore()
 		connectedClientSubscribers.push({ clientId })
 		sendWsMessageById(clientId, {
 			id: crypto.randomUUID(),
 			command: UPDATE_COMMANDS.connectedClientListUpdated,
-			data: Array.from(wss.values()),
+			data: getConnectedClients(),
 		})
 	},
 

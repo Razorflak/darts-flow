@@ -35,3 +35,5 @@ const allowedOverlayRoutes = new Set<string>([
 ]);
 
 export const isAllowedOverlayRoute = (path: string) => allowedOverlayRoutes.has(path);
+
+export const isOverlayDisplayScreen = (pathname: string) => pathname.startsWith("/stream/obs/");

@@ -1,6 +1,5 @@
 import type { Match, MatchInformation } from "@dartsFlow/models"
 import type { UUID } from "node:crypto"
-import type { WebSocket } from "ws"
 
 export const SUB_COMMANDS = {
 	subMatchUpdate: "subMatchUpdate",
@@ -82,4 +81,4 @@ type WsAdminMessage = {
 
 export type WsMessage = WsBaseMessage | WsAdminMessage
 
-export type Client = { ws: WebSocket; screen: string; ip: string; id: string }
+export type Client = { screen: string; ip: string; id: string }

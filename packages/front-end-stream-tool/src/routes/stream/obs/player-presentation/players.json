@@ -1,5 +1,5 @@
 {
-	"rankingUpdatedAt": "2026-07-13",
+	"rankingUpdatedAt": "2026-11-30",
 	"players": [
 		{
 			"slug": "thibault-tricole",
@@ -8,13 +8,13 @@
 			"birthDate": "1989-10-11",
 			"country": "France",
 			"flag": "/img/players/flags/france.svg",
-			"origin": "Auray, Bretagne, France",
-			"pdcRanking": 64,
+			"origin": "Pluvigner",
+			"pdcRanking": 75,
 			"darts": "Winmau Signature — 23 g",
 			"honours": [
 				"Vice-champion du monde WDF — 2022",
 				"Premier Français au Mondial PDC — 2024",
-				"Premier Français vainqueur sur l’European Tour — 2025"
+				"Premier Français vainqueur d’un match sur l’European Tour — 2025"
 			],
 			"portrait": "/img/players/thibault-tricole.png"
 		},
@@ -26,12 +26,12 @@
 			"country": "Angleterre",
 			"flag": "/img/players/flags/england.svg",
 			"origin": "St Helens, Angleterre",
-			"pdcRanking": 32,
-			"darts": "Shot Achieve Steel Tip — 24 g",
+			"pdcRanking": 37,
+			"darts": "Shot Signature — 24 g",
 			"honours": [
 				"Champion du monde PDC — 2023",
 				"Vainqueur du Grand Slam — 2022",
-				"Numéro 1 mondial PDC — 2023"
+				"Vainqueur de la World Cup of Darts — 2024"
 			],
 			"portrait": "/img/players/michael-smith.png"
 		},
@@ -43,8 +43,8 @@
 			"country": "Écosse",
 			"flag": "/img/players/flags/scotland.svg",
 			"origin": "Livingston, Écosse",
-			"pdcRanking": 34,
-			"darts": "Red Dragon Supa-Venom — 21 g",
+			"pdcRanking": 36,
+			"darts": "Red Dragon Signature — 21 g",
 			"honours": [
 				"Champion du monde PDC — 2020 & 2022",
 				"Vainqueur du World Matchplay — 2021",
@@ -60,12 +60,12 @@
 			"country": "Belgique",
 			"flag": "/img/players/flags/belgium.svg",
 			"origin": "Anvers, Belgique",
-			"pdcRanking": 55,
+			"pdcRanking": 44,
 			"darts": "Bull’s NL Signature — 24 g",
 			"honours": [
 				"Finaliste des Players Championship Finals — 2012",
 				"Finaliste de la World Cup of Darts — 2013",
-				"Demi-finaliste du Grand Slam — 2014"
+				"Vainqueur du Players Championship 3 — 2023"
 			],
 			"portrait": "/img/players/kim-huybrechts.png"
 		}

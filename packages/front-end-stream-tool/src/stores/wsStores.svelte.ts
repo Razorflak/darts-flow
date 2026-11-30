@@ -14,7 +14,7 @@ export const getWebSocket = () => webSocket;
 
 export function initWebSocket() {
 	const apiUrl = getApiBaseUrlFront();
-	const url = `${apiUrl}/ws`;
+	const url = `${apiUrl}/ws?screen=${encodeURIComponent(window.location.href)}`;
 
 	const onMessage = (event: MessageEvent) => {
 		const data: WsMessage = JSON.parse(event.data);

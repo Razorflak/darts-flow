@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { getApiBaseUrlFront } from "$lib/requester/utils";
 	import { createMatch, createTeam } from "@dartsFlow/match-utils";
+	import playerData from "../stream/obs/player-presentation/players.json";
 
 	type Competition = { name: string; isDouble: boolean };
 	const competitions: Competition[] = [
@@ -104,6 +105,25 @@
 	}
 </script>
 
+{#snippet playerPresets(player: { firstName: string; name: string }, team: number, index: number)}
+	<div class="flex flex-wrap gap-2">
+		{#each playerData.players as preset}
+			<button
+				type="button"
+				class="rounded-lg border border-slate-700 bg-slate-800 px-2 py-1 text-xs text-slate-200 transition hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-emerald-400"
+				aria-label={`${preset.name} — équipe ${team}, joueur ${index + 1}`}
+				onclick={() => {
+					const [firstName, ...name] = preset.name.split(" ");
+					player.firstName = firstName;
+					player.name = name.join(" ");
+				}}
+			>
+				{preset.name}
+			</button>
+		{/each}
+	</div>
+{/snippet}
+
 <form {onsubmit} class="space-y-6 p-6">
 	<header>
 		<h2 class="text-xl font-bold">Créer un match</h2>
@@ -185,7 +205,7 @@
 	<div class="grid gap-4 sm:grid-cols-2">
 		<section class="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
 			<h3 class="mb-3 font-bold text-emerald-400">Équipe 1</h3>
-			{#each team1 as player}
+			{#each team1 as player, index}
 				<div class="grid gap-2">
 					<input
 						type="text"
@@ -201,13 +221,14 @@
 						class="min-w-0 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-white placeholder:text-slate-600 focus:border-emerald-500 focus:outline-none"
 						required
 					/>
+					{@render playerPresets(player, 1, index)}
 				</div>
 			{/each}
 		</section>
 
 		<section class="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
 			<h3 class="mb-3 font-bold text-sky-400">Équipe 2</h3>
-			{#each team2 as player}
+			{#each team2 as player, index}
 				<div class="grid gap-2">
 					<input
 						type="text"
@@ -223,6 +244,7 @@
 						class="min-w-0 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-white placeholder:text-slate-600 focus:border-emerald-500 focus:outline-none"
 						required
 					/>
+					{@render playerPresets(player, 2, index)}
 				</div>
 			{/each}
 		</section>
