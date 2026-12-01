@@ -68,19 +68,22 @@
 		event.preventDefault();
 		feedback = null;
 
-		if (!competition) {
-			feedback = { type: "error", message: "Sélectionnez une compétition." };
-			return;
-		}
-
 		isSubmitting = true;
 
 		try {
-			const isDouble = competition.isDouble;
+			const isDouble = competition?.isDouble ?? false;
 			const initialScore = isCountUp ? 0 : init1001 ? 1001 : 501;
 			const t1 = createTeam(isDouble ? team1 : [team1[0]], initialScore, true);
 			const t2 = createTeam(isDouble ? team2 : [team2[0]], initialScore, false);
-			const match = createMatch(t1, t2, numLegs, competition.name, stage, undefined, isCountUp);
+			const match = createMatch(
+				t1,
+				t2,
+				numLegs,
+				competition?.name ?? "",
+				stage,
+				undefined,
+				isCountUp
+			);
 
 			const response = await fetch(`${getApiBaseUrlFront()}/match`, {
 				method: "POST",
@@ -137,7 +140,7 @@
 				bind:value={competition}
 				class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/30 focus:outline-none"
 			>
-				<option value={null} disabled>Sélectionner…</option>
+				<option value={null}>Non renseignée</option>
 				{#each competitions as comp}
 					<option value={comp}>{comp.name}</option>
 				{/each}
@@ -149,9 +152,8 @@
 			<select
 				bind:value={stage}
 				class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/30 focus:outline-none"
-				required
 			>
-				<option value="" disabled>Sélectionner…</option>
+				<option value="">Non renseignée</option>
 				{#each stages as s}
 					<option value={s}>{s}</option>
 				{/each}

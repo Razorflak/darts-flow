@@ -1,10 +1,16 @@
 <script lang="ts">
 	import { onWsConnect, sendMessage, wsMessage } from "$stores/wsStores.svelte";
 	import { randomUuid } from "@dartsFlow/crypto";
-	import { getTeamDisplayName, type Match } from "@dartsFlow/models";
+	import {
+		getPlayerDisplayName,
+		getTeamDisplayName,
+		type Match,
+		type Team
+	} from "@dartsFlow/models";
 	import { SUB_COMMANDS, UNSUB_COMMANDS, UPDATE_COMMANDS } from "@dartsFlow/shared-ws";
 	import { onDestroy, onMount } from "svelte";
 	import type { Unsubscriber } from "svelte/store";
+	import playerData from "../player-presentation/players.json";
 
 	let match: Match | null = $state(null);
 
@@ -35,19 +41,32 @@
 	});
 </script>
 
+{#snippet teamFlags(team: Team)}
+	{#each team.players as player}
+		{@const profile = playerData.players.find(
+			({ name }) => name.toUpperCase() === getPlayerDisplayName(player).trim()
+		)}
+		{#if profile}
+			<img class="team-flag" src={profile.flag} alt={`Drapeau : ${profile.country}`} />
+		{/if}
+	{/each}
+{/snippet}
+
 <div class="broadcast-page">
 	<main class="broadcast-frame" aria-label="Présentation du match">
 		{#if match}
 			<section class="versus-panel lexend">
 				<div class="versus-content">
 					<div class="slide-in-left team team-left">
-						{getTeamDisplayName(match.teams[0])}
+						{@render teamFlags(match.teams[0])}
+						<span class="team-name">{getTeamDisplayName(match.teams[0])}</span>
 					</div>
 
 					<div class="versus-label">VS</div>
 
 					<div class="slide-in-right team team-right">
-						{getTeamDisplayName(match.teams[1])}
+						<span class="team-name">{getTeamDisplayName(match.teams[1])}</span>
+						{@render teamFlags(match.teams[1])}
 					</div>
 				</div>
 				<footer class="versus-footer">
@@ -110,14 +129,31 @@
 	}
 
 	.team {
+		display: flex;
+		align-items: center;
+		gap: 1cqw;
 		overflow: hidden;
 		font-size: 2.25cqw;
 		font-weight: 700;
+	}
+
+	.team-name {
+		min-width: 0;
+		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
 
+	.team-flag {
+		width: 3.3cqw;
+		aspect-ratio: 5 / 3;
+		flex-shrink: 0;
+		object-fit: cover;
+		border: 0.1cqw solid white;
+	}
+
 	.team-left {
+		justify-content: flex-end;
 		text-align: right;
 	}
 

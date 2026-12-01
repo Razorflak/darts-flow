@@ -1,8 +1,12 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
-import { afterEach, expect, it } from "vitest";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/svelte";
+import { matchSchema } from "@dartsFlow/models";
+import { afterEach, expect, it, vi } from "vitest";
 import CreateGame from "./CreateGame.svelte";
 
-afterEach(cleanup);
+afterEach(() => {
+	cleanup();
+	vi.unstubAllGlobals();
+});
 
 it.each([
 	["Thibault Tricole", "Thibault", "Tricole"],
@@ -46,3 +50,42 @@ it("fills a doubles partner independently and clears presets on reset", async ()
 		expect(input).toHaveValue("");
 	}
 });
+
+it.each([
+	[0, 0, "", "", 1],
+	[1, 0, "Simple Masculins", "", 1],
+	[0, 10, "", "Finale", 1],
+	[6, 0, "Doubles ", "", 2]
+] as const)(
+	"creates a match with competition option %i and phase option %i",
+	async (competitionIndex, phaseIndex, competitionName, phaseName, playersPerTeam) => {
+		const request = vi.fn().mockResolvedValue({ ok: true });
+		vi.stubGlobal("fetch", request);
+		const { container } = render(CreateGame);
+		const competition = screen.getByRole("combobox", { name: "Compétition" });
+		const phase = screen.getByRole("combobox", { name: "Phase" });
+		expect(competition).not.toBeRequired();
+		expect(phase).not.toBeRequired();
+		await fireEvent.change(competition, { target: { selectedIndex: competitionIndex } });
+		await fireEvent.change(phase, { target: { selectedIndex: phaseIndex } });
+		for (const input of screen.getAllByPlaceholderText("Prénom")) {
+			await fireEvent.input(input, { target: { value: "Prénom" } });
+		}
+		for (const input of screen.getAllByPlaceholderText("Nom")) {
+			await fireEvent.input(input, { target: { value: "Nom" } });
+		}
+		expect(container.querySelector("form")!.checkValidity()).toBe(true);
+		await fireEvent.click(screen.getByRole("button", { name: "Créer le match" }));
+		await waitFor(() =>
+			expect(screen.getByRole("status")).toHaveTextContent("Le match a été créé.")
+		);
+		expect(request).toHaveBeenCalledTimes(1);
+		const match = matchSchema.parse(JSON.parse(request.mock.calls[0][1].body));
+		expect(match.competition).toBe(competitionName);
+		expect(match.competitionStage).toBe(phaseName);
+		expect(match.teams.map(({ players }) => players.length)).toEqual([
+			playersPerTeam,
+			playersPerTeam
+		]);
+	}
+);

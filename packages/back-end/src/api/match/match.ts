@@ -1,6 +1,6 @@
 import express, { Router } from "express"
 import cors from "cors"
-import type { Request, Response } from "express"
+import type { NextFunction, Request, Response } from "express"
 import type { Match } from "@dartsFlow/models"
 import {
 	matchListTopic,
@@ -21,11 +21,16 @@ const apiMatchRouter = Router()
 apiMatchRouter.use(express.json())
 apiMatchRouter.use(cors())
 
-apiMatchRouter.post("/", async (req: Request, _res: Response) => {
-	const match: Match = req.body
-	createMatch(match)
-	const fileMatchInformations = await getAllMatchFileInformations()
-	matchListTopic.update(fileMatchInformations)
+apiMatchRouter.post("/", async (req: Request, res: Response, next: NextFunction) => {
+	try {
+		const match: Match = req.body
+		createMatch(match)
+		const fileMatchInformations = await getAllMatchFileInformations()
+		matchListTopic.update(fileMatchInformations)
+		res.sendStatus(201)
+	} catch (error) {
+		next(error)
+	}
 })
 
 apiMatchRouter.put("/:id", async (req: Request, res: Response) => {
