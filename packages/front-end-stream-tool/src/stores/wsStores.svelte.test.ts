@@ -14,4 +14,5 @@ it("includes the current screen in the WebSocket connection URL", () => {
 	const { url } = vi.mocked(createWebSocket).mock.calls[0][0];
 	expect(new URL(url).searchParams.get("screen")).toBe(window.location.href);
 	expect(new URL(url).pathname).toBe("/api/ws");
+	expect(new URL(url).port).toBe(process.env.BACKEND_PORT ?? "3000");
 });

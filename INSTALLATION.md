@@ -2,7 +2,7 @@
 
 ## 1. Installer les outils
 
-- Installer **Node.js 22** avec npm depuis [nodejs.org](https://nodejs.org/).
+- Installer **Node.js 22.9 ou supérieur** avec npm depuis [nodejs.org](https://nodejs.org/).
 - Ouvrir un nouveau terminal et installer la version de pnpm prévue par le projet :
 
 ```sh
@@ -16,7 +16,7 @@ node --version
 pnpm --version
 ```
 
-Les versions attendues sont `v22.x.x` et `9.0.6`.
+Les versions attendues sont Node.js `22.9` ou supérieur et pnpm `9.0.6`.
 
 ## 2. Récupérer les sources
 
@@ -29,7 +29,19 @@ Installer les dépendances (connexion Internet nécessaire) :
 pnpm install
 ```
 
-## 3. Lancer le projet
+## 3. Configurer les ports
+
+Copier `.env.sample` en `.env` à la racine du projet (à côté de `package.json`), puis adapter les ports :
+
+```dotenv
+FRONTEND_PORT=5173
+BACKEND_PORT=3000
+```
+
+Utiliser deux ports différents, entre 1 et 65535. Le fichier `.env` reste local et n’est pas envoyé sur Git.
+Sans `.env`, les ports par défaut sont 5173 pour le front et 3000 pour le back.
+
+## 4. Lancer le projet
 
 Depuis ce même dossier :
 
@@ -37,10 +49,12 @@ Depuis ce même dossier :
 pnpm dev
 ```
 
-Cette commande démarre le backend sur le port **3000** et le frontend sur le port **5173**.
+Cette commande charge le `.env` de la racine et démarre les deux serveurs sur les ports configurés.
+Les appels API et WebSocket utilisent automatiquement le port du backend, y compris les appels côté serveur.
+Après un changement de ports, arrêter puis relancer `pnpm dev`.
 Garder le terminal ouvert pendant l’utilisation. Pour arrêter les serveurs : **Ctrl+C**.
 
-Pages utiles :
+Pages utiles avec les ports par défaut (remplacer 5173 si le port du front a changé) :
 
 - Panneau de contrôle : <http://localhost:5173/control-panel>
 - Contrôle des overlays : <http://localhost:5173/stream/control-overlay-display>
@@ -56,4 +70,5 @@ Après une mise à jour des sources, relancer `pnpm install` avant `pnpm dev`.
 Les matchs sont enregistrés dans `packages/back-end/matches/` et les dossiers nécessaires sont
 créés automatiquement. Pour transférer les matchs existants, copier aussi ce dossier sur le nouveau poste.
 
-Si un serveur ne démarre pas, vérifier que les ports 3000 et 5173 sont libres et lire l’erreur dans le terminal.
+Si un serveur ne démarre pas, vérifier que les ports configurés sont libres et lire l’erreur dans le terminal.
+Le frontend s’arrête si son port est déjà occupé, sans choisir un autre port automatiquement.
