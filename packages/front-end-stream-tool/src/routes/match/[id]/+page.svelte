@@ -173,7 +173,7 @@
 		<div class="mt-2 flex w-full justify-center gap-2 text-3xl font-bold">
 			<button class="w-19/60 rounded-md bg-red-600 p-4" onclick={clearInput}>C</button>
 			<button class="w-19/60 rounded-md bg-gray-700 p-4" onclick={() => addDigit(0)}>0</button>
-			<button onpointerdown={validateScore} class="w-19/60 rounded-md bg-green-600 p-4">V</button>
+			<button onclick={validateScore} class="w-19/60 rounded-md bg-green-600 p-4">V</button>
 		</div>
 	</div>
 	{#if showDartsCountSelection}

@@ -14,7 +14,7 @@
 				type="button"
 				class="m-4 w-3/4 flex-1 rounded-md bg-blue-400 text-center text-2xl text-white"
 				style="font-size: 7em"
-				onpointerdown={() => onFinishDartsCountSelected(digit)}
+				onclick={() => onFinishDartsCountSelected(digit)}
 			>
 				{digit}
 			</button>
@@ -23,7 +23,7 @@
 			type="button"
 			class="m-4 w-3/4 flex-1 rounded-md bg-red-500 text-center text-2xl text-white"
 			style="font-size: 7em"
-			onpointerdown={() => onCancelFinishDartsSelection()}
+			onclick={() => onCancelFinishDartsSelection()}
 		>
 			Annuler
 		</button>
